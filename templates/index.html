@@ -1,0 +1,42 @@
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Web SIG-747 - Laboratorio 5</title>
+    <!-- Estilos de Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Sistemas de Información Geográfica - Lab 5</h1>
+        
+        <div class="layout-mapa">
+            <!-- El Mapa -->
+            <div id="mapa"></div>
+
+            <!-- Lista de coordenadas (Punto A del laboratorio) -->
+            <div class="panel-control">
+                <h3>Coordenadas Capturadas</h3>
+                <ul id="lista-coordenadas">
+                    <!-- Se llena con JavaScript -->
+                </ul>
+                
+                <div class="botones">
+                    <!-- Botón Guardar (Punto B) -->
+                    <button id="btn-guardar" class="btn primary">Guardar en Base de Datos</button>
+                    <!-- Botón Reporte (Punto C) -->
+                    <a href="/reporte" class="btn secondary">Descargar Reporte PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Librería Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Lógica de la aplicación -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

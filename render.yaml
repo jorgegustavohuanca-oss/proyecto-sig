@@ -1,0 +1,20 @@
+services:
+  # 1. Configuración del Servidor Web (Flask)
+  - type: web
+    name: sig-747-app            # Nombre de tu aplicación en la web
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: DATABASE_URL         # Esta variable conectará automáticamente con la DB de la nube
+        fromDatabase:
+          name: sig-db
+          property: connectionString
+
+databases:
+  # 2. Configuración de la Base de Datos (PostgreSQL) en la NUBE
+  # Nota: No importa que en tu PC se llame distinto, Render usará este nombre.
+  - name: sig-db
+    databaseName: sig_lab_5
+    user: admin_sig
+    plan: free                    # Plan gratuito para el laboratorio
